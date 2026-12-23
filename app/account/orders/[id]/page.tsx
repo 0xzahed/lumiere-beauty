@@ -6,7 +6,8 @@ import { taka } from "@/lib/utils";
 import { StatusBadge } from "@/components/ui";
 
 const STEPS = ["Order Placed", "Confirmed", "Processing", "Shipped", "Delivered"];
-export default function OrderDetail({ params }: { params: { id: string } }) {
+export default async function OrderDetail(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const o = orders.find((x) => x.id === params.id);
   if (!o) return notFound();
   const idx = o.status === "Pending" ? 1 : o.status === "Processing" ? 2 : o.status === "Shipped" ? 3 : o.status === "Delivered" ? 4 : 1;

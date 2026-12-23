@@ -4,7 +4,8 @@ import { articles } from "@/data/extras";
 import { Badge } from "@/components/ui";
 import { ArrowLeft } from "lucide-react";
 
-export default function ArticlePage({ params }: { params: { slug: string } }) {
+export default async function ArticlePage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const a = articles.find((x) => x.slug === params.slug);
   if (!a) return notFound();
   return (
