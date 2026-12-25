@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import { Minus, Plus, ShoppingBag, Heart, Truck, ShieldCheck, RotateCcw, Check, ChevronRight } from "lucide-react";
 import { products } from "@/data/products";
 import { reviews } from "@/data/extras";
@@ -10,7 +10,8 @@ import { useStore } from "@/lib/store";
 import ProductCard from "@/components/ProductCard";
 import { Stars, Badge } from "@/components/ui";
 
-export default function ProductPage({ params }: { params: { slug: string } }) {
+export default function ProductPage() {
+  const params = useParams<{ slug: string }>();
   const p = products.find((x) => x.slug === params.slug);
   const { addToCart, toggleWishlist, wishlist } = useStore();
   const [qty, setQty] = useState(1);

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { customers, orders } from "@/data/extras";
 import { taka } from "@/lib/utils";
 
-export default function CustomerDetail({ params }: { params: { id: string } }) {
+export default async function CustomerDetail(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const c = customers.find((x) => x.id === params.id);
   if (!c) return notFound();
   const co = orders.filter((o) => o.customer === c.name);
